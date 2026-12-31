@@ -1,0 +1,29 @@
+# Verified end-to-end (core pipeline) on Python 3.12, CPU-only, 2026-12-31.
+# Also supports Python 3.10-3.11. For a smaller CPU-only torch install:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+# scikit-learn is pinned <1.6 because AdaBoost's SAMME.R algorithm (the
+# default used in the notebook) was removed in 1.6.
+pandas==2.2.3
+numpy==1.26.4
+matplotlib==3.9.2
+seaborn==0.13.2
+scikit-learn==1.5.2
+tqdm>=4.65
+
+# Embeddings
+gensim==4.3.3
+sentence-transformers==3.3.1
+transformers==4.46.3
+torch==2.5.1
+
+# Weekly summarisation section only (Mistral-7B via llama.cpp) - optional,
+# not exercised in verification; needs a GPU/high-RAM runtime.
+huggingface-hub>=0.26
+psutil>=5.9
+# llama-cpp-python compiles native code and GPU builds need CMake flags, e.g.
+#   CMAKE_ARGS="-DLLAMA_CUBLAS=on" FORCE_CMAKE=1 pip install llama-cpp-python
+# Uncomment for a plain CPU build:
+# llama-cpp-python>=0.2
+
+# To open/run the notebook:
+notebook>=7.0
